@@ -9,5 +9,5 @@ TS pulse >= 35 ADC codes above pedestal, ZS-kept ECal data and ZS-kept HCal
 data, cut at 125 MB: 16730 events. Non-event records are kept.
 
 Needs `reorder_window_ns=1e9` in the EventBuilder (TS streams reach the file up
-to ~0.3 s late around readout stalls). Gold made with ldmx-sw trunk e3e504353,
-10000 events.
+to ~0.3 s late around readout stalls). Gold made with ldmx-sw trunk e3e504353 and
+the run 408 config (branch esa26-ts-ci-sample), 10000 events. Replaces run 271.
