@@ -1,13 +1,16 @@
-# ESA26 cosmics with the trigger scintillator
+# ESA26 cosmics with four ECal layers, HCal and trigger scintillator
 
-`run408_ts_skim.dat.xz`: skim of ESA26 run 408 (14-Nov-2026,
-Run_408_20261114_125903.dat): HCal-triggered cosmics at ~400 Hz with the TS in
-the readout (15-sample window, WindowDelay -55), ECal L1 (ROC0, 1, 3, 4), L2, L3
-and HCal, all zero suppressed, 5 samples, sample of interest 2, L1-L3 at 100 V.
-From the first 9 GB of the run, whole events (all streams, file order) with a
-TS pulse >= 35 ADC codes above pedestal, ZS-kept ECal data and ZS-kept HCal
-data, cut at 125 MB: 16730 events. Non-event records are kept.
+`run880_skim.dat.xz`: skim of ESA26 run 880 (08-Dec-2026,
+Run_880_20261208_080406.dat, 45 min): HCal-triggered cosmics at ~500 Hz with
+ECal L0 (ROC1, 2, 4, 5), L1 (ROC0, 1, 3, 4), L2 (6 ROCs) and L3 (ROC0, 2, 3) at
+100 V, HCal (ROC0-3) and the TS in the readout (15-sample window). ECal: 3
+samples, sample of interest 1; HCal: 5 samples, sample of interest 2; both zero
+suppressed. Whole events (all streams, file order): all 7127 events with an ECal
+L1-L3 sample at least 4 ADC above the lowest kept value of its channel, and
+every sixth event with a TS pulse >= 35 ADC codes above pedestal: 16790 events,
+130 MB uncompressed. Non-event records are kept.
 
 Needs `reorder_window_ns=1e9` in the EventBuilder (TS streams reach the file up
-to ~0.3 s late around readout stalls). Gold made with ldmx-sw trunk e3e504353 and
-the run 408 config (branch esa26-ts-ci-sample), 10000 events. Replaces run 271.
+to ~0.3 s late around readout stalls). Gold made with ldmx-sw branch
+esa26-ci-run880 (dccff8156, on trunk 9e1e55f00) and conditions-data 2b162b2,
+10000 events. Replaces run 408.
